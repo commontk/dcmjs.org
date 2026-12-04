@@ -1,103 +1,162 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset='utf-8'>
-    <meta http-equiv="X-UA-Compatible" content="chrome=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dcmjs 1.0: DICOM in JavaScript</title>
+<meta name="description" content="dcmjs 1.0: DICOM in JavaScript, for the browser and for Node. A system of libraries that work together.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d0031">
+<link rel="preload" href="fonts/hanken-grotesk/HankenGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stylesheets/dcmjs.css">
+<script>
+  /* Apply a choice made with the switch before the page paints (otherwise the page is light). */
+  try { var t = localStorage.getItem("dcmjs-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script src="javascripts/dcmjs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <link rel="stylesheet" type="text/css" href="stylesheets/stylesheet.css" media="screen" />
-    <link rel="stylesheet" type="text/css" href="stylesheets/pygment_trac.css" media="screen" />
+<header class="site-head frame">
+  <h1 class="head-title"><a class="head-home" href="index.html" aria-current="page"><svg class="logo" viewBox="0 0 335 85" role="img" aria-label="dcmjs"><g class="logo-bar"><path fill-rule="evenodd" d="M243,0 L243,85 L79,85 L0,85 L0,0 L85,0 L164,0 L243,0 Z M6.00000003,6.00000003 L6.00000003,79 L79,79 L78.999,58 L85,58 L85,79 L158,79 L157.999,58 L164,58 L164,79 L237,79 L237,6.00000003 L164,6.00000003 L164,27 L157.999,27 L158,6.00000003 L85,6.00000003 L85,27 L78.999,27 L79,6.00000003 L6.00000003,6.00000003 Z"/><path d="M27.472,61 L41.752,61 C52.56,61.224 60.68,52.264 60.512,41.456 C60.68,30.592 52.56,21.632 41.752,21.8 L27.472,21.8 L27.472,61 Z M33.632,54.84 L33.632,27.96 L41.696,27.96 C48.92,27.96 54.128,33.672 54.128,41.456 C54.128,49.24 48.92,54.84 41.696,54.84 L33.632,54.84 Z"/><path d="M121.232,20.96 C109.64,20.736 101.464,30.032 101.632,41.512 C101.632,53.216 109.752,61.84 121.792,61.84 C131.256,62.008 139.264,55.4 140.16,46.664 L134.112,45.376 C133.44,51.648 128.064,55.904 121.68,55.904 C113.392,55.904 107.792,49.744 107.792,40.784 C107.792,33.168 113.28,26.896 121.176,26.896 C127.168,26.896 131.368,30.424 132.32,35.856 L137.976,33.952 C136.52,26.224 129.968,20.96 121.232,20.96 Z"/><polygon points="180.472 61 186.632 61 186.688 33.28 198.504 61 205 61 216.872 33.112 216.872 61 223.032 61 223.032 21.8 215.416 21.8 201.752 53.944 188.088 21.8 180.472 21.8"/></g><path class="logo-block" fill-rule="evenodd" d="M307,0 C322.463973,0 335,12.536027 335,28 L335,57 C335,72.463973 322.463973,85 307,85 L249,85 L249,0 L307,0 Z M265.024,64.832 C265.024,68.808 268.048,71.44 272.584,71.44 C277.904,71.44 281.6,67.968 282.552,62.592 L288.208,30.896 L282.048,30.896 L276.448,62.48 C276.056,64.552 274.824,65.84 272.864,65.84 C271.24,65.84 270.232,64.888 270.4,63.04 L265.08,63.488 C265.024,63.768 265.024,64.216 265.024,64.832 Z M304.28,30 C297.952,30 293.024,34.032 293.024,39.072 L293.024,39.352 C293.024,43.44 296.104,46.128 301.928,46.632 C305.568,46.912 306.8,47.752 306.8,49.096 C306.8,51.504 304.112,53.184 300.752,53.184 C297.336,53.184 295.432,51.168 295.432,47.752 L289.608,48.536 C289.776,54.64 293.864,58.84 300.304,58.84 C307.304,58.84 312.792,54.528 312.792,48.536 L312.792,48.144 C312.624,44.056 309.264,41.368 302.936,40.864 C300.08,40.584 299.184,39.968 299.184,38.848 L299.184,38.624 C299.24,36.888 301.312,35.712 303.944,35.712 C306.576,35.712 307.976,37 308.2,39.52 L313.52,38.176 C313.072,33.248 309.376,30 304.28,30 Z M286.92,18.8 C284.68,18.8 282.608,20.816 282.608,23.056 C282.608,25.128 284.176,26.752 286.36,26.752 C288.6,26.752 290.56,24.624 290.56,22.552 C290.56,20.48 288.992,18.8 286.92,18.8 Z"/><path class="logo-js" d="M265.024,64.832 C265.024,68.808 268.048,71.44 272.584,71.44 C277.904,71.44 281.6,67.968 282.552,62.592 L288.208,30.896 L282.048,30.896 L276.448,62.48 C276.056,64.552 274.824,65.84 272.864,65.84 C271.24,65.84 270.232,64.888 270.4,63.04 L265.08,63.488 C265.024,63.768 265.024,64.216 265.024,64.832 Z M304.28,30 C297.952,30 293.024,34.032 293.024,39.072 L293.024,39.352 C293.024,43.44 296.104,46.128 301.928,46.632 C305.568,46.912 306.8,47.752 306.8,49.096 C306.8,51.504 304.112,53.184 300.752,53.184 C297.336,53.184 295.432,51.168 295.432,47.752 L289.608,48.536 C289.776,54.64 293.864,58.84 300.304,58.84 C307.304,58.84 312.792,54.528 312.792,48.536 L312.792,48.144 C312.624,44.056 309.264,41.368 302.936,40.864 C300.08,40.584 299.184,39.968 299.184,38.848 L299.184,38.624 C299.24,36.888 301.312,35.712 303.944,35.712 C306.576,35.712 307.976,37 308.2,39.52 L313.52,38.176 C313.072,33.248 309.376,30 304.28,30 Z M286.92,18.8 C284.68,18.8 282.608,20.816 282.608,23.056 C282.608,25.128 284.176,26.752 286.36,26.752 C288.6,26.752 290.56,24.624 290.56,22.552 C290.56,20.48 288.992,18.8 286.92,18.8 Z"/></svg></a><span class="head-ver">1.0</span></h1>
+  <p class="tagline"><span class="tag-line">DICOM in JavaScript, for the browser and for Node:</span> <span class="tag-line">a&nbsp;system of libraries that work together</span></p>
+  <nav class="head-links" aria-label="dcmjs 1.0">
+    <a href="announcement.html">Read the (draft) 1.0 announcement</a>
+    <a href="https://www.npmjs.com/package/@dcmjs-org/dcmjs">View on npm</a>
+    <a href="https://github.com/dcmjs-org/dcmjs">View on GitHub</a>
+  </nav>
+  <div class="head-tools">
+    <button type="button" class="theme-switch" hidden></button>
+    <a class="gh" href="https://github.com/dcmjs-org/dcmjs" aria-label="dcmjs on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  </div>
+</header>
 
-    <title>dcmjs by CTK</title>
-  </head>
+<main id="main" class="main frame">
 
-  <body>
+<section id="welcome">
+<h2>Welcome to dcmjs</h2>
+<p>With dcmjs 1.0 you read, write, convert, send and show medical images in JavaScript.
+The packages work together, and you install only the packages that you need.</p>
+<pre><code>npm install @dcmjs-org/dcmjs</code></pre>
+</section>
 
-    <header>
-      <div class="container">
-        <h1>dcmjs</h1>
-        <h2>web infrastructure for the cross-compiled dcmtk in javascript (uses emscripten)</h2>
+<section id="system">
+<h2>The system</h2>
+<p>The dcmjs packages are the base. The tools and the network libraries use the packages.
+The viewers and the servers use all of them.</p>
+<ol class="system wide">
+  <li><span><a href="#packages">The dcmjs packages</a> read and write DICOM Part 10 files and DICOMweb JSON,
+    and give you datasets as plain JavaScript objects.</span></li>
+  <li><span><a href="#tools">Tools, network and codecs</a>: a command line and an MCP server, a DICOMweb client,
+    DIMSE networking, and the image codecs.</span></li>
+  <li><span><a href="#users">Libraries and applications</a>: Cornerstone3D, the OHIF Viewer and Static-DICOMweb
+    use dcmjs for their DICOM data.</span></li>
+</ol>
+</section>
 
-        <section id="downloads">
-          <a href="https://github.com/commontk/dcmjs/zipball/master" class="btn">Download as .zip</a>
-          <a href="https://github.com/commontk/dcmjs/tarball/master" class="btn">Download as .tar.gz</a>
-          <a href="https://github.com/commontk/dcmjs" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
-        </section>
-      </div>
-    </header>
+<section id="packages">
+<h2><span class="num">1.</span> The dcmjs packages</h2>
+<p><code>@dcmjs-org/dcmjs</code> has the same export names as dcmjs 0.52, so most projects change only
+the import line. The
+<a href="https://github.com/dcmjs-org/dcmjs/blob/main/docs/MIGRATION.md">migration guide</a> and the
+<a href="https://github.com/dcmjs-org/dcmjs/blob/main/docs/BREAKING_CHANGES.md">list of breaking changes</a>
+give the changes from 0.x. The
+<a href="https://github.com/dcmjs-org/dcmjs/tree/main/packages/codemods">codemods</a>
+do the mechanical part of the upgrade: <code>npx codemod @dcmjs-org/dcmjs-1 --dry-run</code>.</p>
 
-    <div class="container">
-      <section id="main_content">
-        <h3>
-<a name="welcome-to-dcmjs" class="anchor" href="#welcome-to-dcmjs"><span class="octicon octicon-link"></span></a>Welcome to dcmjs</h3>
+<table class="packages wide">
+  <thead>
+    <tr><th>Package</th><th>What it does</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>@dcmjs-org/dcmjs</code></td>
+      <td>The complete library, with the export names of dcmjs 0.x. Start here.</td></tr>
+    <tr><td><code>@dcmjs-org/core</code></td>
+      <td>The shared parts: value representations, tags, the dictionary, character sets, naturalized
+        datasets and
+        <a href="https://github.com/dcmjs-org/dcmjs/blob/main/docs/frameDataset.md"><code>frameDataset</code></a>.</td></tr>
+    <tr><td><code>@dcmjs-org/legacy</code></td>
+      <td>The readers and writers of 0.x: <code>DicomMessage</code>, <code>DicomDict</code> and
+        <code>AsyncDicomReader</code>.</td></tr>
+    <tr><td><code>@dcmjs-org/parser</code></td>
+      <td>The streaming reader. It reads files that are larger than memory.</td></tr>
+    <tr><td><code>@dcmjs-org/generator</code></td>
+      <td>The streaming writers for Part 10 files and DICOMweb JSON.</td></tr>
+    <tr><td><code>@dcmjs-org/schemas</code></td>
+      <td>The catalog of DICOM attributes, with names, types and rules.</td></tr>
+    <tr><td><code>@dcmjs-org/dicomdir</code></td>
+      <td>Reads and writes DICOMDIR.</td></tr>
+    <tr><td><code>@dcmjs-org/encapsulated</code></td>
+      <td>Puts a PDF into a DICOM instance, and gets it out again.</td></tr>
+    <tr><td><code>@dcmjs-org/imaging</code></td>
+      <td>Builds an image instance from decoded pixels, with no codec.</td></tr>
+    <tr><td><code>@dcmjs-org/video</code></td>
+      <td>Puts an MP4 video into a DICOM instance without a new encode.</td></tr>
+    <tr><td><code>@dcmjs-org/media</code></td>
+      <td>One package that has dicomdir, encapsulated, imaging and video.</td></tr>
+    <tr><td><code>@dcmjs-org/fhir</code></td>
+      <td>Maps DICOM to FHIR resources.</td></tr>
+  </tbody>
+</table>
+</section>
 
-<p>dcmjs is a javascript cross-compilation of dcmtk (dcmtk.org) for use
-in a javascript environment.  Uses emscripten.</p>
+<section id="tools">
+<h2><span class="num">2.</span> Tools, network and codecs</h2>
+<dl class="entries wide">
+  <div><dt><a href="https://github.com/dcmjs-org/dcmjs-commands">dcmjs-commands</a></dt>
+  <dd>The command line of dcmjs 1.0, and an MCP server for AI agents. It can dump, validate, convert,
+    anonymize and transcode files, resize whole-slide images, make enhanced multi-frame images, and
+    write DICOMDIR and Static-DICOMweb output.</dd></div>
+  <div><dt><a href="https://github.com/dcmjs-org/dicomweb-client">dicomweb-client</a></dt>
+  <dd>A client for DICOMweb servers: QIDO-RS, WADO-RS and STOW-RS.</dd></div>
+  <div><dt><a href="https://github.com/PantelisGeorgiadis/dcmjs-dimse">dcmjs-dimse</a></dt>
+  <dd>DIMSE networking for Node: C-ECHO, C-FIND, C-STORE, C-MOVE and C-GET.</dd></div>
+  <div><dt><a href="https://github.com/cornerstonejs/codecs">Cornerstone codecs</a></dt>
+  <dd>WebAssembly image codecs for the DICOM transfer syntaxes, for example JPEG, JPEG-LS, JPEG 2000,
+    HTJ2K and JPEG XL.</dd></div>
+</dl>
+</section>
 
-<pre><code>                  <a href="https://github.com/commontk/dcmjs"> http://github.com/commontk/dcmjs </a>
-</code></pre>
+<section id="users">
+<h2><span class="num">3.</span> Libraries and applications that use dcmjs</h2>
+<dl class="entries wide">
+  <div><dt><a href="https://www.cornerstonejs.org/">Cornerstone3D</a></dt>
+  <dd>A library for medical image display and annotation in the browser. Its adapters use dcmjs to
+    read and write SEG, SR and RTSTRUCT.</dd></div>
+  <div><dt><a href="https://ohif.org/">OHIF Viewer</a></dt>
+  <dd>A web viewer for medical images, built on Cornerstone3D and dcmjs.</dd></div>
+  <div><dt><a href="https://github.com/RadicalImaging/Static-DICOMWeb">Static-DICOMweb</a></dt>
+  <dd>Makes and serves DICOMweb data as static files. It uses dcmjs to read the DICOM input.</dd></div>
+</dl>
+</section>
 
-<p>See License.txt for information on using and contributing.</p>
+<section id="earlier-work">
+<h2>Earlier work</h2>
+<dl class="entries wide">
+  <div><dt><a href="dcmtk.html">DCMTK in JavaScript</a></dt>
+  <dd>The earlier dcmjs.org page: DCMTK compiled to JavaScript with emscripten, with the header dump,
+    image viewer and organizer demos.</dd></div>
+  <div><dt><a href="https://examples.dcmjs.org/">dcmjs examples</a></dt>
+  <dd>Interactive examples for segmentations and structured reports with the dcmjs 0.x API.</dd></div>
+</dl>
+</section>
 
+<section id="support-or-contact">
+<h2>Support or Contact</h2>
+<p>dcmjs is a community project. Report a problem or ask a question in the
+<a href="https://github.com/dcmjs-org/dcmjs/issues">issues of dcmjs-org/dcmjs</a>.
+To talk with the community, join the
+<a href="https://join.slack.com/t/cornerstonejs/shared_invite/zt-1r8xb2zau-dOxlD6jit3TN0Uwf928w9Q">cornerstonejs Slack</a>
+and the <code>#dcmjs</code> channel.</p>
+</section>
 
-<p>Upcoming announcement: <a href="https://github.com/commontk/dcmjs.org/pull/26">dcmjs 1.0 (PR #26)</a>,
-  <a href="https://raw.githack.com/commontk/dcmjs.org/dcmjs-1.0-home/index.html">new main page</a>.</p>
+  
 
-<h3>DICOM in JavaScript</h3>
-        <p>This page describes the cross-compilation of dcmtk to JavaScript</p>
-        
-        <p>For a pure-JavaScript from scratch implementation, see 
-          <a href="https://github.com/dcmjs-org">the new dcmjs under development</a>.
-          It includes a dicom parser to JavaScript objects, instance creation and manipulation, plus 
-          <a href="https://www.dicomstandard.org/dicomweb/"> DICOMweb</a> server and client code.</p>
+</main>
 
-        
-   
-<h3><a name="demos" class="anchor" href="#demos"><span class="octicon octicon-link"></span></a>Demos</h3>
-
-<ul>
-  <li> <a href="dump/index.html">DICOM Header Dump (client side dcmdump)</a> </li>
-  <li> <a href="view/index.html">DICOM Image Viewer (client side dcm2pnm)</a> </li>
-  <li> <a href="organize/index.html">DICOM Organizer (client side dicom sort and light-weight anonymizer)</a> </li>
-</ul>
-
-<h3>
-<a name="why" class="anchor" href="#why"><span class="octicon octicon-link"></span></a>Why??</h3>
-
-<p>DICOM is a wonderful but tricky standard to support.  Particularly when working with real-world DICOM implementations it is very common to run into non-standard data files, or even standard files that use valid but unusual aspects of the standard.  Lucky people can ignore these problem DICOM files.  Unlucky people need to find workarounds and deal the files.  Fortunately for the unlucky people, a community of software developers had worked around many of the issues and dcmtk is a robust toolkit that embeds hard-earned knowledge in a C++ library.</p>
-
-<p>But the dcmtk C++ library needs to be compiled to be useful.  And it needs to be installed on a computer in order to operate.  Traditionally, C++ compilers, linkers, and packaging tools are used for this task.  It's a task to build a package and it's sometimes a burden to have users install packages on their computers.  Not to mention there are support issues with native software installations.</p>
-
-<p>Instead, for some applications we'd like to have a website that understands dicom and is able to process it locally.  A very common use case for this is running dicom deidentification code, where the patient confidential data cannot leave the host institution without being deidentified.  In these situations a server-based application can't work.  This is the case that led us to try building dcmjs.</p>
-
-<h3>
-<a name="what" class="anchor" href="#what"><span class="octicon octicon-link"></span></a>What??</h3>
-
-<p>The dcmtk code is compiles with cmake in the normal way, but using the emsdk.  More details on how to replicate this will be added as the system gets refined.  For now you can use the .js files as-is.</p>
-
-<h3>
-<a name="authors-and-contributors" class="anchor" href="#authors-and-contributors"><span class="octicon octicon-link"></span></a>Authors and Contributors</h3>
-
-<p>dcmjs is a product of <a href=http://commontk.org>CTK</a> and was initiated at the <a href=http://www.commontk.org/index.php/CTK-Hackfest-May-2014>May 2014 CTK Hackfest, hosted at Washington University, St. Louis</a>.  See the events page at commontk.org for more info.  DCMTK is from Offis (<a href=http://dicom.offis.de>dicom.offis.de</a>).</p>
-
-<h3>
-<a name="support-or-contact" class="anchor" href="#support-or-contact"><span class="octicon octicon-link"></span></a>Support or Contact</h3>
-
-<p>Not yet supported so don't expect this to work perfectly any time soon.</p>
-
-<a href="http://commontk.org"><img src="images/LogoCTK_med.png" ></img></a>
-      </section>
-    </div>
-
-              <script type="text/javascript">
-            var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-            document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-          </script>
-          <script type="text/javascript">
-            try {
-              var pageTracker = _gat._getTracker("UA-50750505-1");
-            pageTracker._trackPageview();
-            } catch(err) {}
-          </script>
-
-  </body>
+<footer class="site-foot frame">
+  <a class="foot-logo" href="index.html"><svg class="logo" viewBox="0 0 335 85" role="img" aria-label="dcmjs home"><g class="logo-bar"><path fill-rule="evenodd" d="M243,0 L243,85 L79,85 L0,85 L0,0 L85,0 L164,0 L243,0 Z M6.00000003,6.00000003 L6.00000003,79 L79,79 L78.999,58 L85,58 L85,79 L158,79 L157.999,58 L164,58 L164,79 L237,79 L237,6.00000003 L164,6.00000003 L164,27 L157.999,27 L158,6.00000003 L85,6.00000003 L85,27 L78.999,27 L79,6.00000003 L6.00000003,6.00000003 Z"/><path d="M27.472,61 L41.752,61 C52.56,61.224 60.68,52.264 60.512,41.456 C60.68,30.592 52.56,21.632 41.752,21.8 L27.472,21.8 L27.472,61 Z M33.632,54.84 L33.632,27.96 L41.696,27.96 C48.92,27.96 54.128,33.672 54.128,41.456 C54.128,49.24 48.92,54.84 41.696,54.84 L33.632,54.84 Z"/><path d="M121.232,20.96 C109.64,20.736 101.464,30.032 101.632,41.512 C101.632,53.216 109.752,61.84 121.792,61.84 C131.256,62.008 139.264,55.4 140.16,46.664 L134.112,45.376 C133.44,51.648 128.064,55.904 121.68,55.904 C113.392,55.904 107.792,49.744 107.792,40.784 C107.792,33.168 113.28,26.896 121.176,26.896 C127.168,26.896 131.368,30.424 132.32,35.856 L137.976,33.952 C136.52,26.224 129.968,20.96 121.232,20.96 Z"/><polygon points="180.472 61 186.632 61 186.688 33.28 198.504 61 205 61 216.872 33.112 216.872 61 223.032 61 223.032 21.8 215.416 21.8 201.752 53.944 188.088 21.8 180.472 21.8"/></g><path class="logo-block" fill-rule="evenodd" d="M307,0 C322.463973,0 335,12.536027 335,28 L335,57 C335,72.463973 322.463973,85 307,85 L249,85 L249,0 L307,0 Z M265.024,64.832 C265.024,68.808 268.048,71.44 272.584,71.44 C277.904,71.44 281.6,67.968 282.552,62.592 L288.208,30.896 L282.048,30.896 L276.448,62.48 C276.056,64.552 274.824,65.84 272.864,65.84 C271.24,65.84 270.232,64.888 270.4,63.04 L265.08,63.488 C265.024,63.768 265.024,64.216 265.024,64.832 Z M304.28,30 C297.952,30 293.024,34.032 293.024,39.072 L293.024,39.352 C293.024,43.44 296.104,46.128 301.928,46.632 C305.568,46.912 306.8,47.752 306.8,49.096 C306.8,51.504 304.112,53.184 300.752,53.184 C297.336,53.184 295.432,51.168 295.432,47.752 L289.608,48.536 C289.776,54.64 293.864,58.84 300.304,58.84 C307.304,58.84 312.792,54.528 312.792,48.536 L312.792,48.144 C312.624,44.056 309.264,41.368 302.936,40.864 C300.08,40.584 299.184,39.968 299.184,38.848 L299.184,38.624 C299.24,36.888 301.312,35.712 303.944,35.712 C306.576,35.712 307.976,37 308.2,39.52 L313.52,38.176 C313.072,33.248 309.376,30 304.28,30 Z M286.92,18.8 C284.68,18.8 282.608,20.816 282.608,23.056 C282.608,25.128 284.176,26.752 286.36,26.752 C288.6,26.752 290.56,24.624 290.56,22.552 C290.56,20.48 288.992,18.8 286.92,18.8 Z"/><path class="logo-js" d="M265.024,64.832 C265.024,68.808 268.048,71.44 272.584,71.44 C277.904,71.44 281.6,67.968 282.552,62.592 L288.208,30.896 L282.048,30.896 L276.448,62.48 C276.056,64.552 274.824,65.84 272.864,65.84 C271.24,65.84 270.232,64.888 270.4,63.04 L265.08,63.488 C265.024,63.768 265.024,64.216 265.024,64.832 Z M304.28,30 C297.952,30 293.024,34.032 293.024,39.072 L293.024,39.352 C293.024,43.44 296.104,46.128 301.928,46.632 C305.568,46.912 306.8,47.752 306.8,49.096 C306.8,51.504 304.112,53.184 300.752,53.184 C297.336,53.184 295.432,51.168 295.432,47.752 L289.608,48.536 C289.776,54.64 293.864,58.84 300.304,58.84 C307.304,58.84 312.792,54.528 312.792,48.536 L312.792,48.144 C312.624,44.056 309.264,41.368 302.936,40.864 C300.08,40.584 299.184,39.968 299.184,38.848 L299.184,38.624 C299.24,36.888 301.312,35.712 303.944,35.712 C306.576,35.712 307.976,37 308.2,39.52 L313.52,38.176 C313.072,33.248 309.376,30 304.28,30 Z M286.92,18.8 C284.68,18.8 282.608,20.816 282.608,23.056 C282.608,25.128 284.176,26.752 286.36,26.752 C288.6,26.752 290.56,24.624 290.56,22.552 C290.56,20.48 288.992,18.8 286.92,18.8 Z"/></svg></a>
+</footer>
+</body>
 </html>
