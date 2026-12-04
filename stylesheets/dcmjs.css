@@ -1,0 +1,253 @@
+/* dcmjs.org: the dcmjs 1.0 home page and announcement.
+
+   Plain CSS, no build step. Mobile first.
+   - Type is in rem. Sizes that change with the window do so only between a minimum and a maximum
+     (360 px → 1440 px wide); body text stays between 17 and 19 px at every width.
+   - Widths come from the reading measure, not from the window: one centered 625 px column, with the
+     system list, the package table and the entries widening to 880 px.
+   - The page opens light for everyone, whatever the system setting. The switch in the header
+     turns it dark by setting data-theme="dark" on <html> (javascripts/dcmjs.js); the choice is remembered.
+
+   Fonts: Hanken Grotesk and JetBrains Mono, SIL Open Font License 1.1 (fonts/<family>/OFL.txt). */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk/HankenGrotesk-latin.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../fonts/jetbrains-mono/JetBrainsMono-latin.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+
+/* ---------- Tokens ---------- */
+
+:root {
+  color-scheme: light;   /* light for everyone until the switch says dark */
+
+  --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* type: min at 360 px wide, max at 1440 px */
+  --body: clamp(1.0625rem, 1.0208rem + 0.185vw, 1.1875rem);    /* 17 → 19 */
+  --lede: clamp(1.25rem, 1.146rem + 0.463vw, 1.5625rem);       /* 20 → 25 */
+  --tag: clamp(1.375rem, 1.271rem + 0.463vw, 1.6875rem);       /* 22 → 27, the tagline */
+  --h2: clamp(1.75rem, 1.583rem + 0.741vw, 2.25rem);           /* 28 → 36 */
+  --h3: clamp(1.3125rem, 1.25rem + 0.278vw, 1.5rem);           /* 21 → 24 */
+  --title: clamp(2rem, 1.708rem + 1.296vw, 2.875rem);          /* 32 → 46, the announcement's title */
+
+  /* space */
+  --m: clamp(1.25rem, 0.833rem + 1.852vw, 2.5rem);             /* page margin, 20 → 40 */
+  --gap: clamp(3.5rem, 2.917rem + 2.593vw, 5.25rem);           /* between sections, 56 → 84 */
+  --head-top: clamp(2.5rem, 1.5rem + 4.444vw, 5.5rem);         /* 40 → 88 */
+  --head-bottom: clamp(2.25rem, 1.333rem + 4.074vw, 5rem);     /* 36 → 80 */
+
+  /* widths */
+  --col: 39.0625rem;                                           /* reading column, 625 px */
+  --wide: 55rem;                                               /* 880: system, package table, entries */
+  --g: calc((var(--wide) - var(--col)) / 2);
+  --logo: clamp(8.75rem, 7.917rem + 3.704vw, 11.25rem);        /* 140 → 180 */
+  --tap: 2.5rem;                                               /* header icon buttons (2.75rem on touch) */
+
+  /* colors: the header is aubergine in both modes; the page below follows light / dark.
+     Plain values first for browsers without light-dark(). */
+  --head-bg: #1d0031; --head-text: #f2dcff; --head-muted: #a77bc4;
+  --ground: #f8f5f3; --text: #1d0031; --muted: #6e5a7e; --dd: #6e5a7e;
+  --link: #6b2fb3; --link-line: rgba(107, 47, 179, .35); --num: #6b2fb3;
+  --line: rgba(29, 0, 49, .14); --code-bg: rgba(29, 0, 49, .055);
+  --pre-bg: #1d0031; --pre-text: #f2dcff; --head-divider: transparent;
+  --logo-bar: #1d0031; --logo-block: #1d0031; --logo-js: #db9aff;
+
+  --ground: light-dark(#f8f5f3, #12001f);                       /* light | dark */
+  --text: light-dark(#1d0031, #f3eef5);
+  --muted: light-dark(#6e5a7e, #b48fd0);
+  --dd: light-dark(#6e5a7e, #f3eef5);                           /* entry descriptions: white on dark */
+  --link: light-dark(#6b2fb3, #db9aff);
+  --link-line: light-dark(rgba(107, 47, 179, .35), rgba(219, 154, 255, .4));
+  --num: light-dark(#6b2fb3, #db9aff);
+  --line: light-dark(rgba(29, 0, 49, .14), rgba(243, 238, 245, .14));
+  --code-bg: light-dark(rgba(29, 0, 49, .055), rgba(243, 238, 245, .09));
+  --pre-bg: light-dark(#1d0031, #24063a);
+  --head-divider: light-dark(transparent, rgba(242, 220, 255, .16));
+  --logo-bar: light-dark(#1d0031, #f2dcff);
+  --logo-block: light-dark(#1d0031, #db9aff);
+  --logo-js: light-dark(#db9aff, #1d0031);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (pointer: coarse) { :root { --tap: 2.75rem; } }
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { font-family: var(--sans); font-weight: 300; font-size: var(--body); line-height: 1.5;
+       background: var(--ground); color: var(--text); -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-decoration: underline; text-decoration-color: var(--link-line);
+    text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+ul, ol { list-style: none; }
+code, pre { font-family: var(--mono); }
+code { font-size: .84em; background: var(--code-bg); padding: .1em .3em .05em; border-radius: 4px; overflow-wrap: anywhere; }
+@media (min-width: 40rem) { code { white-space: nowrap; overflow-wrap: normal; } }
+.logo { display: block; width: 100%; height: auto; }
+.logo-bar { fill: var(--logo-bar); } .logo-block { fill: var(--logo-block); } .logo-js { fill: var(--logo-js); }
+
+.skip { position: absolute; left: var(--m); top: -4rem; z-index: 10; padding: .6rem 1rem; border-radius: 6px;
+        background: var(--ground); color: var(--text); font-weight: 500; text-decoration: none; }
+.skip:focus { top: .75rem; }
+
+/* ---------- The frame: one centered column, reference blocks wider on the same center line ---------- */
+
+:root {
+  --frame:
+    [full-start] minmax(var(--m), 1fr)
+    [wide-start] minmax(0, var(--g))
+    [content-start] min(100% - 2 * var(--m), var(--col))
+    [content-end] minmax(0, var(--g))
+    [wide-end] minmax(var(--m), 1fr) [full-end];
+}
+.frame { display: grid; grid-template-columns: var(--frame); }
+.frame > * { grid-column: content; }
+/* sections share the frame's columns (subgrid, with the same template as a fallback) */
+.frame > section { grid-column: full; display: grid; grid-template-columns: var(--frame); grid-template-columns: subgrid; }
+.frame > section > * { grid-column: content; }
+.frame > section > .wide { grid-column: wide; }
+
+/* ---------- Header: the same on every page ---------- */
+/* Narrow and medium: logo, tagline and links stacked on the reading column.
+   Wide (79.5rem+): the logo hangs to the left of the column; tagline and links start where the text starts. */
+
+.site-head { position: relative; background: var(--head-bg); color: var(--head-text);
+             padding: var(--head-top) 0 var(--head-bottom); border-bottom: 1px solid var(--head-divider);
+             --logo-bar: #f2dcff; --logo-block: #db9aff; --logo-js: #1d0031; }
+/* the "1.0" stands on the baseline of the logo's letters (y = 61 of the logo's 335 × 85 box) */
+.head-title { display: flex; align-items: flex-start; gap: calc(var(--logo) * .1);
+              font-weight: 500; font-size: calc(var(--logo) * .14); line-height: 1; }
+.head-home { display: block; width: var(--logo); flex: none; }
+.head-ver { padding-top: calc(var(--logo) * .0631); letter-spacing: -.06em; }
+.tagline { margin-top: calc(var(--logo) * .18); font-weight: 300; font-size: var(--tag); line-height: 1.18; text-wrap: pretty; }
+/* the tagline breaks after "Node:" once its first half fits on one line */
+@media (min-width: 40rem) { .tag-line { display: block; } }
+.head-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: 1.5rem; font-weight: 500; font-size: 1.0625rem; line-height: 1.3; }
+.head-links a { color: var(--head-text); text-decoration-color: rgba(242, 220, 255, .4); text-underline-offset: .25em; }
+.head-links a:hover { text-decoration-color: currentColor; }
+.head-links a[aria-current] { color: var(--head-muted); text-decoration: none; }
+.site-head :focus-visible { outline-color: #db9aff; }
+/* tagline and links may use the wider area to the right of the column, so the links stay on one line */
+.tagline, .head-links { grid-column: content-start / wide-end; }
+@media (min-width: 48rem) {
+  .head-links { gap: .5rem 0; }
+  .head-links a + a::before { content: "\00b7"; display: inline-block; padding: 0 1rem; color: var(--head-muted); }
+}
+
+/* top right: the light/dark switch and GitHub, at the same place at every width */
+.head-tools { position: absolute; grid-column: auto; right: 1.5rem; display: flex; gap: .125rem;   /* placed against the whole header */
+              top: 1.5rem; }
+.theme-switch, .gh { display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0;
+                     border-radius: 50%; background: none; color: var(--head-text); cursor: pointer; }
+.theme-switch[hidden] { display: none; }
+.theme-switch:hover, .gh:hover { background: rgba(242, 220, 255, .1); }
+.theme-switch svg, .gh svg { width: 1.25rem; height: 1.25rem; }
+
+@media (min-width: 79.5rem) {
+  /* the logo, the 1.0 and the tagline's first line share one baseline */
+  .head-title { grid-column: full-start / content-start; grid-row: 1 / span 2; justify-self: end;
+                margin-right: 3rem; margin-top: calc(var(--tag) * .926 - var(--logo) * .18209); }
+  .tagline { grid-column: content-start / wide-end; grid-row: 1; margin-top: 0; }
+  .head-links { grid-column: content-start / wide-end; grid-row: 2; margin-top: 1.75rem; }
+}
+
+/* ---------- Page ---------- */
+
+.main { padding-top: var(--gap); }
+.main > section + section { margin-top: var(--gap); }
+.main > section > :last-child { margin-bottom: 0; }
+.main h2 { font-weight: 300; font-size: var(--h2); line-height: 1.1; margin-bottom: 1.25rem; text-wrap: balance; }
+.main h2 .num { color: var(--num); }
+.main h3 { font-weight: 400; font-size: var(--h3); line-height: 1.15; margin: 2.5rem 0 .75rem; }
+.main p + p, .main p + ul, .main ul + p { margin-top: .9em; }
+.main pre { background: var(--pre-bg); color: var(--pre-text); border-radius: 10px; font-size: .9375rem; line-height: 1.5;
+            padding: 1.1rem 1.4rem 1rem; overflow-x: auto; }
+.main pre code { background: none; padding: 0; font-size: inherit; white-space: pre; overflow-wrap: normal; }
+.main > section > pre, .code-block { margin: 1.75rem 0; }
+.code-block pre { margin: 0; }
+
+/* the system: numbered rows; three columns once there is room */
+.system { counter-reset: tier; margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+.system li { counter-increment: tier; display: grid; grid-template-columns: 2.5rem 1fr; border-top: 1px solid var(--line);
+             padding: 1rem 0 .9rem; }
+.system li::before { content: counter(tier); font-family: var(--mono); font-size: .875rem; color: var(--num); padding-top: .2rem; }
+@media (min-width: 52rem) {
+  .system { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2rem; border-bottom: 0; }
+  .system li { display: block; font-size: 1.0625rem; line-height: 1.45; padding-top: 1.1rem; }
+  .system li::before { display: block; margin-bottom: .6rem; padding: 0; }
+}
+
+/* the package table: name above description on phones, two columns from 40rem */
+.packages { width: 100%; border-collapse: collapse; margin-top: 2rem; font-size: 1rem; line-height: 1.45; }
+.packages th { text-align: left; font-family: var(--mono); font-weight: 400; font-size: .75rem; letter-spacing: .06em;
+               text-transform: uppercase; color: var(--muted); padding-bottom: .7rem; border-bottom: 1px solid var(--text); }
+.packages td { padding: .85rem 0 .75rem; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.packages td:first-child code { background: none; padding: 0; font-size: .875rem; color: var(--text); }
+@media (max-width: 39.99rem) {
+  .packages thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .packages, .packages tbody, .packages tr, .packages td { display: block; }
+  .packages tbody { border-top: 1px solid var(--text); }
+  .packages tr { border-bottom: 1px solid var(--line); padding: .8rem 0 .7rem; }
+  .packages td { border: 0; padding: 0; }
+  .packages td + td { margin-top: .2rem; }
+}
+@media (min-width: 40rem) { .packages td:first-child { width: 36%; padding-right: 1.25rem; } }
+
+/* entries: tools, applications, earlier work */
+.entries { border-bottom: 1px solid var(--line); }
+.entries > div { border-top: 1px solid var(--line); padding: 1rem 0; }
+.entries dt { font-weight: 400; font-size: 1.1875rem; line-height: 1.25; }
+.entries dd { margin-top: .35rem; font-size: 1.0625rem; line-height: 1.5; color: var(--dd); }
+@media (min-width: 48rem) {
+  .entries > div { display: grid; grid-template-columns: 17.5rem 1fr; column-gap: 2rem; padding: 1.1rem 0; }
+  .entries dt { font-size: 1.25rem; }
+  .entries dd { margin-top: 0; }
+}
+
+/* the announcement */
+.article-head { margin-bottom: 3rem; }
+.article-head .back { font-weight: 400; font-size: 1rem; }
+.article-head .back a { text-decoration: none; }
+.article-title { margin-top: 1.25rem; font-weight: 300; font-size: var(--title); line-height: 1.05; text-wrap: balance; }
+.article-head .byline { margin-top: .85rem; font-size: 1.125rem; color: var(--muted); }
+.article .lede { font-size: var(--lede); line-height: 1.38; margin-bottom: var(--gap); }
+.article li { position: relative; padding-left: 1.5rem; }
+.article li + li { margin-top: .6rem; }
+.article li::before { content: "\2013"; position: absolute; left: 0; color: var(--num); }
+.article .signoff { margin-top: 1.5rem; font-weight: 400; }
+
+/* copy buttons on code blocks (added by javascripts/dcmjs.js) */
+.code-block { position: relative; }
+.code-block pre { padding-right: 6.5rem; }
+.copy-btn { position: absolute; top: 50%; right: .75rem; transform: translateY(-50%);
+            display: flex; align-items: center; gap: .4rem; padding: .45rem .65rem .4rem; border-radius: 6px;
+            border: 1px solid rgba(242, 220, 255, .22); background: var(--pre-bg); color: var(--pre-text); opacity: .8;
+            font: 500 .875rem/1 var(--sans); cursor: pointer; }
+.copy-btn:hover { opacity: 1; border-color: rgba(242, 220, 255, .45); }
+.copy-btn:focus-visible { opacity: 1; outline-color: #db9aff; }
+.copy-btn svg { width: .95rem; height: .95rem; flex: none; }
+.copy-btn.done { opacity: 1; color: #db9aff; border-color: rgba(219, 154, 255, .5); }
+/* phones: smaller code and an icon-only button, so the command isn't covered */
+@media (max-width: 39.99rem) {
+  .main pre { font-size: .8125rem; padding-left: 1rem; }
+  .code-block pre { padding-right: 3.5rem; }
+  .copy-btn { right: .5rem; padding: .5rem; }
+  .copy-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- Footer ---------- */
+
+.site-foot { margin-top: var(--gap); }
+.site-foot > * { border-top: 1px solid var(--line); padding: 2.25rem 0 4rem; display: flex; justify-content: center; }
+.foot-logo .logo { width: 6.875rem; }
