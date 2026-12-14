@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>(draft) dcmjs 1.0 is available</title>
+<title>dcmjs 1.0 is available</title>
 <meta name="description" content="The dcmjs project has published dcmjs 1.0: what changed, the codemods, and how dcmjs 1.0 is used today.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1d0031">
@@ -22,7 +22,7 @@
   <p class="head-title"><a class="head-home" href="index.html"><svg class="logo" viewBox="0 0 335 85" role="img" aria-label="dcmjs"><g class="logo-bar"><path fill-rule="evenodd" d="M243,0 L243,85 L79,85 L0,85 L0,0 L85,0 L164,0 L243,0 Z M6.00000003,6.00000003 L6.00000003,79 L79,79 L78.999,58 L85,58 L85,79 L158,79 L157.999,58 L164,58 L164,79 L237,79 L237,6.00000003 L164,6.00000003 L164,27 L157.999,27 L158,6.00000003 L85,6.00000003 L85,27 L78.999,27 L79,6.00000003 L6.00000003,6.00000003 Z"/><path d="M27.472,61 L41.752,61 C52.56,61.224 60.68,52.264 60.512,41.456 C60.68,30.592 52.56,21.632 41.752,21.8 L27.472,21.8 L27.472,61 Z M33.632,54.84 L33.632,27.96 L41.696,27.96 C48.92,27.96 54.128,33.672 54.128,41.456 C54.128,49.24 48.92,54.84 41.696,54.84 L33.632,54.84 Z"/><path d="M121.232,20.96 C109.64,20.736 101.464,30.032 101.632,41.512 C101.632,53.216 109.752,61.84 121.792,61.84 C131.256,62.008 139.264,55.4 140.16,46.664 L134.112,45.376 C133.44,51.648 128.064,55.904 121.68,55.904 C113.392,55.904 107.792,49.744 107.792,40.784 C107.792,33.168 113.28,26.896 121.176,26.896 C127.168,26.896 131.368,30.424 132.32,35.856 L137.976,33.952 C136.52,26.224 129.968,20.96 121.232,20.96 Z"/><polygon points="180.472 61 186.632 61 186.688 33.28 198.504 61 205 61 216.872 33.112 216.872 61 223.032 61 223.032 21.8 215.416 21.8 201.752 53.944 188.088 21.8 180.472 21.8"/></g><path class="logo-block" fill-rule="evenodd" d="M307,0 C322.463973,0 335,12.536027 335,28 L335,57 C335,72.463973 322.463973,85 307,85 L249,85 L249,0 L307,0 Z M265.024,64.832 C265.024,68.808 268.048,71.44 272.584,71.44 C277.904,71.44 281.6,67.968 282.552,62.592 L288.208,30.896 L282.048,30.896 L276.448,62.48 C276.056,64.552 274.824,65.84 272.864,65.84 C271.24,65.84 270.232,64.888 270.4,63.04 L265.08,63.488 C265.024,63.768 265.024,64.216 265.024,64.832 Z M304.28,30 C297.952,30 293.024,34.032 293.024,39.072 L293.024,39.352 C293.024,43.44 296.104,46.128 301.928,46.632 C305.568,46.912 306.8,47.752 306.8,49.096 C306.8,51.504 304.112,53.184 300.752,53.184 C297.336,53.184 295.432,51.168 295.432,47.752 L289.608,48.536 C289.776,54.64 293.864,58.84 300.304,58.84 C307.304,58.84 312.792,54.528 312.792,48.536 L312.792,48.144 C312.624,44.056 309.264,41.368 302.936,40.864 C300.08,40.584 299.184,39.968 299.184,38.848 L299.184,38.624 C299.24,36.888 301.312,35.712 303.944,35.712 C306.576,35.712 307.976,37 308.2,39.52 L313.52,38.176 C313.072,33.248 309.376,30 304.28,30 Z M286.92,18.8 C284.68,18.8 282.608,20.816 282.608,23.056 C282.608,25.128 284.176,26.752 286.36,26.752 C288.6,26.752 290.56,24.624 290.56,22.552 C290.56,20.48 288.992,18.8 286.92,18.8 Z"/><path class="logo-js" d="M265.024,64.832 C265.024,68.808 268.048,71.44 272.584,71.44 C277.904,71.44 281.6,67.968 282.552,62.592 L288.208,30.896 L282.048,30.896 L276.448,62.48 C276.056,64.552 274.824,65.84 272.864,65.84 C271.24,65.84 270.232,64.888 270.4,63.04 L265.08,63.488 C265.024,63.768 265.024,64.216 265.024,64.832 Z M304.28,30 C297.952,30 293.024,34.032 293.024,39.072 L293.024,39.352 C293.024,43.44 296.104,46.128 301.928,46.632 C305.568,46.912 306.8,47.752 306.8,49.096 C306.8,51.504 304.112,53.184 300.752,53.184 C297.336,53.184 295.432,51.168 295.432,47.752 L289.608,48.536 C289.776,54.64 293.864,58.84 300.304,58.84 C307.304,58.84 312.792,54.528 312.792,48.536 L312.792,48.144 C312.624,44.056 309.264,41.368 302.936,40.864 C300.08,40.584 299.184,39.968 299.184,38.848 L299.184,38.624 C299.24,36.888 301.312,35.712 303.944,35.712 C306.576,35.712 307.976,37 308.2,39.52 L313.52,38.176 C313.072,33.248 309.376,30 304.28,30 Z M286.92,18.8 C284.68,18.8 282.608,20.816 282.608,23.056 C282.608,25.128 284.176,26.752 286.36,26.752 C288.6,26.752 290.56,24.624 290.56,22.552 C290.56,20.48 288.992,18.8 286.92,18.8 Z"/></svg></a><span class="head-ver">1.0</span></p>
   <p class="tagline"><span class="tag-line">DICOM in JavaScript, for the browser and for Node:</span> <span class="tag-line">a&nbsp;system of libraries that work together</span></p>
   <nav class="head-links" aria-label="dcmjs 1.0">
-    <a href="announcement.html" aria-current="page">Read the (draft) 1.0 announcement</a>
+    <a href="announcement.html" aria-current="page">Read the 1.0 announcement</a>
     <a href="https://www.npmjs.com/package/@dcmjs-org/dcmjs">View on npm</a>
     <a href="https://github.com/dcmjs-org/dcmjs">View on GitHub</a>
   </nav>
@@ -36,8 +36,8 @@
 
 <div class="article-head">
   <p class="back"><a href="index.html">&larr; dcmjs home</a></p>
-  <h1 class="article-title">(draft) dcmjs 1.0 is available</h1>
-  <p class="byline">Steve Pieper, for the dcmjs community. December 2026.</p>
+  <h1 class="article-title">dcmjs 1.0 is available</h1>
+  <p class="byline">Steve Pieper, Bill Wallace and Abbie Watson, for the dcmjs community. December 2026.</p>
 </div>
 
 <p class="lede">
@@ -180,13 +180,19 @@
 <section id="acknowledgements">
 <h2>Acknowledgements</h2>
 <p>
-    The OHIF project supported this work, and we thank the OHIF team
-    for that support. We give special thanks to Abbie Watson, who
+    The OHIF project supported this work, with additional support
+    from the NCI Imaging Data Commons, and we thank both teams for
+    that support. We give special thanks to Abbie Watson, who
     wrote the dcmjs 1.0 rewrite and the modernized dcmjs-commands,
     and who did the long work to split the rewrite into packages
     that the community can review.
 </p>
-<p class="signoff">Steve Pieper</p>
+<p>
+    AI tools were used in this release: to refactor the code for a
+    consistent API, and to automate checks of its compatibility with
+    the DICOM standard and with DICOM implementations in other
+    languages.
+</p>
 </section>
 
   
